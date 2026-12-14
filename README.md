@@ -42,3 +42,11 @@ npm ci --ignore-scripts
 make format
 make format-check
 ```
+
+## License
+
+The [MIT License](LICENSE) covers the original code, shaders, scripts and documentation in this repository. Keep the copyright and permission notices when distributing copies or substantial portions of the toolkit.
+
+Third-party software, SDKs and production assets retain their own terms. This license grants no rights to models, fonts, voices, music or artwork supplied separately.
+
+The optional [score renderer](native/score.cpp) links to libpng and x264. If you distribute `build/score`, follow the licenses of the linked libraries, including the applicable [x264 GPL or commercial terms](https://x264.org/licensing/). The CLI runs [FFmpeg](https://ffmpeg.org/legal.html) as a separate executable. Check its build-specific license if you bundle it.

@@ -2,6 +2,7 @@
   "name": "vn-production-kit",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "description": "Node helpers for offline motion baking and vector outlines",
   "engines": {
     "node": ">=20"

@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,6 +7,8 @@ name = "vn-production-kit"
 version = "0.1.0"
 description = "Offline visual novel production tools for frame-accurate picture and sound"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.10"
 dependencies = [
   "numpy>=1.26",
@@ -21,6 +23,8 @@ vnkit = "vnkit.cli:main"
 
 [tool.setuptools]
 packages = ["vnkit"]
+# Ship only the declared shader data alongside the package and its license.
+include-package-data = false
 
 [tool.setuptools.package-data]
 vnkit = ["shaders/*.metal"]
