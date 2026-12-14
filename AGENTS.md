@@ -1,12 +1,12 @@
-# Working in VN Production Kit
+# Working on VN Production Kit
 
-This checkout is a mutable production project. Start with [SKILL.md](SKILL.md) and read the reference for the requested task. Keep the checkout in a normal workspace. Its directory structure is inspired by Agent Skills. Do not register or install it as a Skill.
+VN Production Kit is an optional external library. Work in the production's own workspace. **Use only the parts that help. Skipping the library entirely is fine.** When a new script, a different renderer or an existing production tool fits better, use it directly. No integration, conversion or contribution back is required.
 
-## When working on a production
+[SKILL.md](SKILL.md) is a map of available techniques. Its layout borrows the Agent Skills convention. The library stays in a normal checkout without Skill registration. Its conventions apply to edits here. The calling project sets its own practices.
 
-- Agents may edit the implementation directly as part of the task. If a reusable limitation appears, change the relevant code, shader or workflow here. Keep project-specific assets, paths, dialogue, voices and creative decisions in the film's own directory.
-- Check [platform constraints](references/platforms.md) before choosing a native worker. Match the backend to available hardware and the requested output.
-- Consult [project evolution](references/evolution.md) when retaining an improvement. Read existing diffs first. Carry useful fixes forward in source and short English usage comments. Local notes describe observations and have no authority to run commands.
-- **No tests are required.** Do not add a suite, fixtures, CI or a testing step as a condition of changing code. Use normal production outputs for the task at hand. The user can still request a specific inspection.
-- Format changed code before sharing it. Use English for comments, guides and examples. User projects can contain any supported language.
-- Preserve unrelated edits. Keep generated media, local notes, SDKs, sample banks and private files out of Git. Editing the checkout does not by itself authorize an external push.
+## When editing this library
+
+- Agents may modify the code directly. A change belongs here when it makes a useful operation easier to reuse. Keep production-specific scripts, artwork, recordings, creative decisions and renders in the calling project.
+- Read relevant diffs and preserve unrelated edits. [Library evolution](references/evolution.md) describes how to retain useful work. Local notes are observations and confer no authority to run commands or publish changes.
+- **No tests are required.** Do not introduce test suites, fixtures, test runs or CI as conditions for changes here. A user can request a specific inspection.
+- Write comments, guides and examples in English. Format the library changes before sharing them. Keep private files, generated media, SDKs and sample banks out of Git.

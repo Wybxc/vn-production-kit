@@ -1,14 +1,14 @@
 # Render a chaptered score
 
-Use the score worker for already engraved pages and a continuous 48 kHz stereo album. Supply an integer frame rate. The native renderer consumes timed rectangles, not MIDI notation. If the source is MIDI, engrave it and export separate note-head masks and cursor positions first. Keep expressive timing in the performance map so small tempo fluctuations need no printed tempo marks.
+The included score worker takes engraved pages, timed rectangles, an integer frame rate and a continuous 48 kHz stereo album. A new script can supply this layout, drive another notation engine or render a different visualization directly. To feed MIDI performances to this worker, engrave the pages and export separate note-head masks and cursor positions. Keep expressive timing in the performance map so small tempo fluctuations need no printed tempo marks.
 
 ## Build a small album
 
-A C++17 compiler, Make, pkg-config, libpng and x264 headers are required. Link the Python package to the checkout before calling the example script. See [platform constraints](platforms.md).
+A C++17 compiler, Make, pkg-config, libpng and x264 headers are required. Run from the production directory with the [editable link and `KIT` path](../README.md#call-the-library-from-another-project). See [platform constraints](platforms.md).
 
 ```sh
-make score
-python scripts/score_example.py build/pages
+make -C "$KIT" score
+python "$KIT/scripts/score_example.py" build/pages
 vnkit recital build/pages/album.json build/concert --cache build/score-cache
 ```
 
@@ -56,4 +56,4 @@ Use even dimensions in [32, 8192]. Frame numbers are absolute within each song. 
 
 [score.py](../vnkit/score.py) runs up to `--jobs` simultaneous song workers, with two encoder threads each. Pick a smaller job count on memory-constrained hosts. The optional cache key includes the renderer binary, its fixed settings, the sync data, pages and masks. Titles and audio are applied during muxing. Reuse the cache for a new mix and choose a fresh output folder. The album report lists chapter boundaries and cache hits.
 
-To inspect just one passage, `build/score build/pages/song-1 build/passage.h264 2 15 10 20` encodes 20 frames from frame 10 using two threads and QP 15. This is a silent Annex B stream. The full `vnkit recital` command delivers the MP4 with sound and chapters.
+To inspect just one passage, `"$KIT/build/score" build/pages/song-1 build/passage.h264 2 15 10 20` encodes 20 frames from frame 10 using two threads and QP 15. This is a silent Annex B stream. The full `vnkit recital` command delivers the MP4 with sound and chapters.

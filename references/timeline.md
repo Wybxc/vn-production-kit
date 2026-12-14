@@ -1,6 +1,8 @@
 # Compile the edit
 
-Run commands from the repository root. For a known-good project, run `vnkit demo build/demo` once. The example below uses its generated source files. Save the JSON beside the images and audio.
+This format belongs to `vnkit plan` and the bundled film renderer. A custom editor can use the clock, timing data or captions separately. For a scene that needs overlapping speech or independent picture cuts, a project script can keep its own timeline.
+
+Run the examples from the production directory. The optional `vnkit demo build/demo` generates the source files used below. Save the JSON beside the images and audio.
 
 ```json
 {
@@ -39,9 +41,11 @@ Run commands from the repository root. For a known-good project, run `vnkit demo
 }
 ```
 
-Resolve assets relative to the configuration file. Put them inside the project directory. Absolute asset paths and symlinks pointing outside it are rejected. Test with a new output directory, since an existing destination will be preserved.
+Resolve assets relative to the configuration file. Put them inside the project directory. Absolute asset paths and symlinks pointing outside it are rejected. Choose a fresh destination for the CLI. Existing outputs are preserved.
 
 ## Write cards
+
+For choices about [caption timing and attention](aesthetics.md#leave-time-to-look-up), consider how the reader moves between the words and the picture.
 
 ```text
 ## North shore

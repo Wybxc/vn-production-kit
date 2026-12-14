@@ -1,5 +1,7 @@
 # Recordings, foley and music
 
+For [sound perspective and musical continuity](aesthetics.md#give-sound-a-point-of-view), start with what matters to the listener in the scene. The following tools can be called separately from an existing production.
+
 ## Analyze a take
 
 Supply a mono 48 kHz recording. Use these commands on the test signal created by `vnkit demo build/demo`, or substitute a recorded line.
@@ -29,7 +31,7 @@ Choose a preset or a project-relative `path` to a 48 kHz mono or stereo file. Us
 | Signals  | `vibrate`, `connect`, `hang_up`, `bell`, `platform`, `heart`         |
 | Spaces   | `applause`, `crowd`, `wind`, `room`, `rail`, `brake`, `depart`       |
 
-For a custom cue, mix a short local bus. Position it in the project as an effect file. The bus duration includes decay. Choose a new filename for the output.
+For a custom cue, a project script can synthesize it from scratch, combine library functions or use recorded material. Here a short local bus yields a standalone WAV. The kit’s mixer can also take it as an effect file. The bus duration includes decay. Choose a new filename for the output.
 
 ```python
 import soundfile as sf
@@ -58,16 +60,16 @@ For a SoundFont, provide a local SF2 or SF3 and a FluidSynth executable on PATH 
 vnkit stems build/demo/source/theme.mid build/stems --bank local/bank.sf2 --jobs 2
 ```
 
-For an EXS instrument on macOS, keep the local sample library available to the audio unit.
+For an EXS instrument on macOS, keep the local sample library available to the audio unit. [Set `KIT`](../README.md#call-the-library-from-another-project) to the library checkout.
 
 ```sh
-make sampler
+make -C "$KIT" sampler
 vnkit exs build/demo/source/theme.mid build/flute.wav --track 1 --instrument local/flute.exs
 ```
 
 If a patch is silent, check its playable range and the selected track. Use `--transpose` in semitones for a deliberate register change. The sampler stops a render block at the next MIDI event so notes retain their sample offsets. See [midi.py](../vnkit/midi.py) and [sampler.mm](../native/sampler.mm).
 
-## Print and review both mixes
+## Use the bundled mixer
 
 Supply the finished background bed as a 48 kHz mono or stereo audio file in `music`. Mix separate stems before setting this field. Short beds leave silence. Long beds and effects end at the last movie sample. Set `music_db` and individual `gain_db` values in the range −90 to +24 dB. Start with the default −3 dB for music.
 

@@ -1,6 +1,8 @@
 # Select a backend for the current host
 
-Use the actual execution host. A desktop, a sandbox on that desktop and a remote shell may expose different tools and devices. Run `vnkit doctor` from the repository root after linking the Python package. The command inspects the current PATH and `build/`. It does not download libraries, load projects or contact a service.
+These requirements apply to individual library components. A production can use any other backend or a new script. The examples use the [external checkout path](../README.md#call-the-library-from-another-project) in `$KIT` and run from the production directory.
+
+A sandbox and a desktop on the same machine can expose different devices. `vnkit doctor` inspects the active environment and looks for optional workers in the linked library checkout. It never loads a film, downloads dependencies or contacts a service.
 
 The original production host used Apple Silicon and macOS. This checkout separates the Python and Node workflows from the Apple workers. Linux and Windows are portability targets for the applicable components. They have not been qualified as complete production hosts here.
 
@@ -19,21 +21,21 @@ The original production host used Apple Silicon and macOS. This checkout separat
 ## Interpret the report
 
 - `cpu_movie` covers encoder and inspection commands. A missing optional binary does not block an unrelated workflow.
-- `apple_build_tools` indicates whether the macOS compiler can be found. `workers` only reports executable files in the local build directory. Rebuild after switching CPU architecture, SDK or checkout.
-- With a trusted worker, `vnkit doctor --device build/stage` asks Metal for the current device name. A named device alone cannot guarantee support for shared textures. Apple Silicon is the reference target. Avoid assuming compatibility with discrete Intel Mac GPUs, virtual machines and headless sessions.
+- `apple_build_tools` indicates whether the macOS compiler can be found. `workers` reports executables in the library checkout’s `build/` directory, independent of the current directory. For a wheel installation or a separate build, pass `--renderer` to `mesh` or `recital` and `--sampler` to `exs` as applicable. Rebuild a worker when its architecture or SDK changes.
+- With a trusted worker, `vnkit doctor --device "$KIT/build/stage"` asks Metal for the current device name. A named device alone cannot guarantee support for shared textures. Apple Silicon is the reference target. Avoid assuming compatibility with discrete Intel Mac GPUs, virtual machines and headless sessions.
 - `score_build` reports compiler and package discovery. An FFmpeg binary that can encode H.264 does not necessarily provide the headers for `native/score.cpp`.
 - `fluidsynth_on_path` says nothing about local sample banks. `node_20_plus` says nothing about a local Cubism license or model adapter.
 
 ## Build only what the task uses
 
 ```sh
-make metal
-make sampler
-make score
+make -C "$KIT" metal
+make -C "$KIT" sampler
+make -C "$KIT" score
 ```
 
 The first two commands use `xcrun clang++` and Apple frameworks. Use a compatible Apple developer toolchain. The third uses `CXX` and `pkg-config --cflags --libs libpng x264`. Node motion and outline scripts use built-in modules. npm dependencies are formatting tools only.
 
-Examples use a POSIX shell. In PowerShell use `py -m venv .venv` and `.venv\Scripts\python.exe -m pip install -e .`. Invoke `.venv\Scripts\python.exe -m vnkit` directly if the environment is inactive. The Makefile expects a POSIX build environment. A Linux shell on a different OS does not provide access to macOS frameworks.
+Examples use a POSIX shell. In PowerShell set `$KIT` to the external checkout path. For a new environment, use `py -m venv .venv` and `.venv\Scripts\python.exe -m pip install -e "$KIT"`. Invoke `.venv\Scripts\python.exe -m vnkit` directly if the environment is inactive. The Makefile expects a POSIX build environment. A Linux shell on a different OS does not provide access to macOS frameworks.
 
 When an Apple worker reports no device or unavailable audio units, identify the current execution environment before changing assets. Keep a requested native look or sound explicit. Report an approximation if the user accepts a fallback.
