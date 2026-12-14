@@ -1,0 +1,16 @@
+BasedOnStyle: LLVM
+Language: Cpp
+ColumnLimit: 100
+IndentWidth: 4
+ContinuationIndentWidth: 4
+SortIncludes: Never
+AllowShortFunctionsOnASingleLine: Inline
+---
+Language: ObjC
+BasedOnStyle: LLVM
+ColumnLimit: 100
+IndentWidth: 4
+ContinuationIndentWidth: 4
+SortIncludes: Never
+ObjCBlockIndentWidth: 4
+AllowShortFunctionsOnASingleLine: Inline

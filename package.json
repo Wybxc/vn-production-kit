@@ -1,0 +1,12 @@
+{
+  "name": "vn-production-kit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Node helpers for offline motion baking and vector outlines",
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "prettier": "3.6.2"
+  }
+}

@@ -1,0 +1,8 @@
+build/
+out/
+local/
+node_modules/
+.venv/
+dist/
+*.egg-info/
+package-lock.json
