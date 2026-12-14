@@ -7,7 +7,7 @@ from pathlib import Path
 from PIL import Image
 
 
-# Example: python scripts/outline.py art.png build/backing.svg --radius 12 --sigma 3
+# Example: python "$KIT/scripts/outline.py" art.png build/backing.svg --radius 12 --sigma 3
 # Use a .json destination for editable node handles. radius and sigma are pixels.
 # Only the largest external silhouette is fitted. The source image stays intact.
 def main():

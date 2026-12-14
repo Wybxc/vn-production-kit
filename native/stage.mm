@@ -1,4 +1,5 @@
-// Run `make metal`, then `vnkit demo build/preview --metal build/stage`.
+// Build with `make -C "$KIT" metal`. From the production directory run
+// vnkit demo build/preview --metal "$KIT/build/stage"
 // Each reply has width * height * 4 bytes. The caller reads it before the next request.
 #include "gpu.hpp"
 #include <cmath>

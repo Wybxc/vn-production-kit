@@ -1,7 +1,7 @@
 // Offline renderer for the engraved recital. It renders only the current
 // note-head masks and a moving translucent playhead over each vector page.
-// Build with `make score` and call through `vnkit recital`. For a raw preview use
-// build/score pages new.h264 2 15 30 60 to encode 60 frames starting at frame 30.
+// Build with `make -C "$KIT" score` and call through `vnkit recital`. For a raw preview use
+// "$KIT/build/score" pages new.h264 2 15 30 60 to encode 60 frames starting at frame 30.
 // The input format is documented in references/score.md. The output must not exist.
 #include <algorithm>
 #include <chrono>

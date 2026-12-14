@@ -1,5 +1,6 @@
-// Build with `make sampler`. Run `vnkit exs theme.mid take.wav --track 1 --instrument
-// local/piano.exs`. The worker writes interleaved stereo float32 at 48 kHz to stdout.
+// Build with `make -C "$KIT" sampler`, then run from the film directory.
+// vnkit exs theme.mid take.wav --track 1 --instrument local/piano.exs
+// The worker writes interleaved stereo float32 at 48 kHz to stdout.
 #import <AVFoundation/AVFoundation.h>
 #include <algorithm>
 #include <cmath>

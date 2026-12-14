@@ -1,4 +1,4 @@
-// Run via `vnkit build project.json build/take --metal build/stage`.
+// Run via `vnkit build project.json build/take --metal "$KIT/build/stage"`.
 // Change the host and the Python frame header together when adding parameters.
 #include <metal_stdlib>
 using namespace metal;

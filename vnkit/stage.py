@@ -146,7 +146,7 @@ class CPU:
         return frame.filter(self.grade) if self.grade else frame
 
 
-# Compile with `make metal`, then pass --metal build/stage to demo, build or still.
+# Build with `make -C "$KIT" metal`, then pass --metal "$KIT/build/stage" to demo, build or still.
 # Do not mutate a cached source image. A new object signals a texture upload.
 class Metal:
     def __init__(self, process, size, lut):

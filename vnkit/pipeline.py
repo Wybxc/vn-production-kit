@@ -99,7 +99,7 @@ def build_into(config, out, metal=None):
     return report
 
 
-# CLI: vnkit build source/project.json build/take --metal build/stage
+# CLI: vnkit build source/project.json build/take --metal "$KIT/build/stage"
 # Omit --metal for a portable CPU render. Each take needs a new destination.
 def build(config, output, metal=None):
     with new_output(output, directory=True) as out:

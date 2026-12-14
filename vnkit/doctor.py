@@ -21,12 +21,20 @@ def _query(binary, *args):
     return result.stdout if result.returncode == 0 else ""
 
 
+# Native workers belong to the editable library, even when the film has its
+# own build/ directory. A wheel has no native sources, so use explicit paths.
+def checkout_worker(name: str) -> Path | None:
+    root = Path(__file__).resolve().parents[1]
+    if (root / "Makefile").is_file() and (root / "native").is_dir():
+        return root / "build" / name
+    return None
+
+
 def _binary(path):
-    return path.is_file() and os.access(path, os.X_OK)
+    return path is not None and path.is_file() and os.access(path, os.X_OK)
 
 
-# Run vnkit doctor from the repository root to discover workers in build/.
-# Set --device build/stage to ask a trusted macOS worker for the active GPU.
+# Pass --device "$KIT/build/stage" to query a trusted macOS worker from any project.
 # Presence alone cannot guarantee access to audio units, model files or textures.
 def diagnose(device=None):
     mac = sys.platform == "darwin"
@@ -61,7 +69,7 @@ def diagnose(device=None):
             mac and _query("xcrun", "--find", "clang++") and shutil.which("make")
         ),
         "workers": {
-            key: _binary(Path("build") / key) for key in ("stage", "mesh", "score", "sampler")
+            key: _binary(checkout_worker(key)) for key in ("stage", "mesh", "score", "sampler")
         },
         "metal_device": "not queried",
     }

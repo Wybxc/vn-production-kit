@@ -1,4 +1,4 @@
-// Shared helpers for both Metal workers. Compile with `make metal` on macOS.
+// Shared helpers for both Metal workers. Compile with `make -C "$KIT" metal` on macOS.
 // Keep diagnostics on stderr. Stdout carries only packed RGBA pixels.
 #pragma once
 #import <Foundation/Foundation.h>

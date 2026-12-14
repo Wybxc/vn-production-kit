@@ -1,6 +1,7 @@
 "use strict";
 
-// Usage: node live2d/bake.cjs local/adapter.cjs local/plan.json build/pose
+// From a production directory, set KIT to the external checkout and run
+// node "$KIT/live2d/bake.cjs" local/adapter.cjs local/plan.json build/pose
 // The trusted adapter exports async (modelKey, planDirectory) => ({model, world, physics}).
 // Only model is required. See references/live2d.md for the adapter contract and render workflow.
 const fs = require("node:fs");
@@ -137,7 +138,7 @@ function bake({ model, physics, world }, frames, rate, output) {
 
 async function run(args) {
   if (args.length !== 3)
-    throw new Error("Usage: node live2d/bake.cjs adapter.cjs clips.json output");
+    throw new Error("Usage: node <path-to-bake.cjs> adapter.cjs clips.json output");
   // The adapter is executable code, supplied explicitly by the operator.
   const [adapter, input, output] = args.map((x) => path.resolve(x));
   const config = json(input);

@@ -93,7 +93,7 @@ def write_events(file, schedule):
             print(*row, file=f)
 
 
-# Build once with `make sampler`. Pass a local instrument path and a new WAV path.
+# Build once with `make -C "$KIT" sampler`. Pass a local instrument path and a new WAV path.
 # A single sampler receives one part. Render independent channels separately.
 def sample_exs(mid, track, instrument, executable, output, transpose=0, tail=1.5):
     total, events = schedule(mid, track, transpose, tail)

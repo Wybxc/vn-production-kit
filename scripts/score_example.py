@@ -11,8 +11,8 @@ from vnkit.clock import RATE
 from vnkit.files import dump, new_output
 
 
-# Run `python scripts/score_example.py build/pages` after installing vnkit.
-# Use `vnkit recital build/pages/album.json build/concert` after `make score`.
+# Run `python "$KIT/scripts/score_example.py" build/pages` after installing vnkit.
+# Use `vnkit recital build/pages/album.json build/concert` after `make -C "$KIT" score`.
 def create(out):
     tracks = []
     audio = []

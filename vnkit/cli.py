@@ -14,7 +14,7 @@ import soundfile as sf
 
 from . import __version__, midi, pipeline, video
 from .clock import RATE, Clock
-from .doctor import diagnose
+from .doctor import checkout_worker, diagnose
 from .files import dump, load, new_output
 from .foley import PRESETS, synthesize
 from .mesh import raster
@@ -32,6 +32,20 @@ def parser():
         for field in fields:
             q.add_argument(field, type=Path)
         return q
+
+    def worker(command, option, name):
+        # Resolve defaults from the library. Explicit paths belong to the caller.
+        executable = checkout_worker(name)
+        command.add_argument(
+            option,
+            type=Path,
+            metavar="EXECUTABLE",
+            default=executable,
+            required=executable is None,
+            help=f"Path to the {name} worker (defaults to the library checkout's build/{name})"
+            if executable is not None
+            else f"Path to a compiled {name} worker",
+        )
 
     q = sub("doctor", "Inspect host tools and optional native backends")
     q.add_argument(
@@ -82,20 +96,20 @@ def parser():
         q.add_argument("--tail", type=float, default=1.5)
         if name == "exs":
             q.add_argument("--instrument", type=Path, required=True)
-            q.add_argument("--sampler", type=Path, default=Path("build/sampler"))
+            worker(q, "--sampler", "sampler")
     q = sub("stems", "Render MIDI tracks through FluidSynth", "input", "output")
     q.add_argument("--bank", type=Path, required=True)
     q.add_argument("--synth", default="fluidsynth")
     q.add_argument("--jobs", type=int, default=2)
     q = sub("mesh", "Render a baked mesh to a transparent PNG sequence", "source", "output")
     q.add_argument("textures", nargs="+", type=Path)
-    q.add_argument("--renderer", type=Path, default=Path("build/mesh"))
+    worker(q, "--renderer", "mesh")
     q.add_argument(
         "--size", nargs=2, type=int, default=(1920, 1080), metavar=("WIDTH", "HEIGHT")
     )
     q.add_argument("--view", nargs=3, type=float, metavar=("CX", "CY", "HEIGHT"))
     q = sub("recital", "Render and chapter a score album", "album", "output")
-    q.add_argument("--renderer", type=Path, default=Path("build/score"))
+    worker(q, "--renderer", "score")
     q.add_argument("--cache", type=Path)
     q.add_argument("--jobs", type=int, default=2)
     return p
